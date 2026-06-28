@@ -1,0 +1,72 @@
+\documentclass[a4paper. 12pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,amscd}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{xepersian}
+% set your name
+\newcommand{\FullName}{
+نام و نام خانوادگی
+}
+
+% set your student number
+\newcommand{\StudentNumber}{
+۹۸۷۶۵۴۳۲۱۰
+}
+
+% set homework parameters
+\newcommand{\HomeworkNumber}{1}
+
+% set dark theme
+ \definecolor{CustomBackground}{HTML}{1C1C1C}
+ \pagecolor{CustomBackground}
+ \color{white}
+ 
+% set font
+\settextfont{Vazir.ttf}[
+	BoldFont = Vazir-Bold.ttf, 
+	Path = fonts/ ]
+\setlatintextfont{Vazir.ttf}[
+BoldFont = Vazir-Bold.ttf, 
+Path = fonts/ ]
+
+% define custom commands
+\renewcommand{\baselinestretch}{1.2}
+\renewcommand{\thesection}{\arabic{section})}
+\let\nobreaksection\section
+\renewcommand{\section}{\pagebreak \nobreaksection}
+
+
+\begin{document}
+% header
+\hrule \medskip % Upper rule
+\begin{minipage}{0.295\textwidth}
+	\raggedleft
+	جبر خطی کاربردی\\
+	دانشگاه فردوسی مشهد\\
+	گروه مهندسی کامپیوتر
+\end{minipage}
+\begin{minipage}{0.4\textwidth} 
+	\centering 
+	\includegraphics[scale=0.3]{assets/fum-logo.png}
+\end{minipage}
+\begin{minipage}{0.295\textwidth}
+	پاسخ تمرین \HomeworkNumber \\
+	\FullName \\
+	\StudentNumber
+\end{minipage}
+\medskip\hrule 
+\bigskip
+% Answer to the first question
+\nobreaksection*{1}
+پاسخ سوال اول
+% Answer to the second question
+\section*{2}
+پاسخ سوال دوم
+% Answer to the third question
+\section*{3}
+پاسخ سوال سوم
+% Copy and paste the below commands, for the rest of the questions
+% 		Answer to the third question
+% 		\section*{3}
+\end{document}
