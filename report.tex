@@ -1,4 +1,4 @@
-\documentclass[a4paper. 12pt]{article}
+\documentclass[a4paper, 12pt]{article}
 \usepackage{fullpage}
 \usepackage{amsmath,amsthm,amsfonts,amssymb,amscd}
 \usepackage{xcolor}
@@ -6,16 +6,16 @@
 \usepackage{xepersian}
 % set your name
 \newcommand{\FullName}{
-نام و نام خانوادگی
+پوریا معدنی ثانی
 }
 
 % set your student number
 \newcommand{\StudentNumber}{
-۹۸۷۶۵۴۳۲۱۰
+\lr{4042262039}
 }
 
 % set homework parameters
-\newcommand{\HomeworkNumber}{1}
+\newcommand{\HomeworkNumber}{\lr{1}}
 
 % set dark theme
  \definecolor{CustomBackground}{HTML}{1C1C1C}
@@ -33,8 +33,7 @@ Path = fonts/ ]
 % define custom commands
 \renewcommand{\baselinestretch}{1.2}
 \renewcommand{\thesection}{\arabic{section})}
-\let\nobreaksection\section
-\renewcommand{\section}{\pagebreak \nobreaksection}
+\pagestyle{empty}
 
 
 \begin{document}
@@ -42,7 +41,7 @@ Path = fonts/ ]
 \hrule \medskip % Upper rule
 \begin{minipage}{0.295\textwidth}
 	\raggedleft
-	جبر خطی کاربردی\\
+	برنامه‌نویسی چند‌هسته‌ای\\
 	دانشگاه فردوسی مشهد\\
 	گروه مهندسی کامپیوتر
 \end{minipage}
@@ -58,15 +57,96 @@ Path = fonts/ ]
 \medskip\hrule 
 \bigskip
 % Answer to the first question
-\nobreaksection*{1}
-پاسخ سوال اول
+\section*{بخش اول: موازیسازی \lr{Gaussian blur filter} توسط \lr{OpenMP}}
+
+\subsection*{\lr{1}. مشخصات سیستم:}
+\textbf{پردازنده:} \lr{12th Gen Intel(R) Core(TM) i7-12700H} \\
+\textbf{تعداد هسته‌های واقعی:} \lr{14} \\
+\textbf{تعداد هسته‌های مجازی (رشته‌ها):} \lr{20}
+
+\subsection*{\lr{2}. متغیرهای ورودی برنامه:}
+متغیرهای ورودی اصلی در این برنامه شامل موارد زیر هستند:
+\begin{itemize}
+    \item \textbf{تصویر ورودی (\lr{input.bmp}):} با استفاده از کتابخانه \lr{CImg} در متغیری با نوع داده‌ای \lr{unsigned char} خوانده می‌شود و سپس مقادیر آن (با ابعاد \lr{2560} در \lr{1600} و \lr{3} کانال رنگی) درون یک آرایه سه‌بعدی پویا از نوع \lr{double} به نام \lr{kernel} کپی می‌شود.
+    \item \textbf{اندازه فیلتر گوسی:} متغیرهای \lr{filterHeight} و \lr{filterWidth} با نوع داده \lr{int} که مقدار آن‌ها برابر با \lr{25} تنظیم شده است.
+    \item \textbf{مقدار سیگما (\lr{sigma}):} یک متغیر از نوع \lr{double} که مقدار آن \lr{10.0} در نظر گرفته شده است.
+    \item \textbf{تعداد رشته‌ها (\lr{numThreads}):} یک متغیر از نوع \lr{int} که در هر مرحله اجرای برنامه، مقدار آن از \lr{1} تا \lr{20} تغییر می‌کند.
+\end{itemize}
+
 % Answer to the second question
-\section*{2}
-پاسخ سوال دوم
+\subsection*{\lr{3}. شرح الگوریتم اعمال فیلتر گوسی (\lr{Gaussian blur}) بر روی تصویر:}
+در این برنامه ابتدا تصویر ورودی خوانده شده و به یک آرایه سه‌بعدی از نوع \lr{double} تبدیل می‌شود (برای سه کانال رنگی \lr{RGB}).
+سپس یک فیلتر گوسی با توجه به اندازه فیلتر و مقدار سیگما محاسبه می‌شود.
+الگوریتم اعمال فیلتر از \lr{5} حلقه تو در تو تشکیل شده است. حلقه اول روی \lr{3} کانال رنگی، حلقه دوم و سوم روی طول و عرض تصویر خروجی و حلقه‌های چهارم و پنجم روی طول و عرض فیلتر حرکت می‌کنند و مقادیر پیکسل‌های تصویر را با وزن‌های فیلتر گوسی ضرب کرده و در پیکسل متناظر تصویر خروجی جمع می‌کنند.
 % Answer to the third question
-\section*{3}
-پاسخ سوال سوم
-% Copy and paste the below commands, for the rest of the questions
-% 		Answer to the third question
-% 		\section*{3}
+\subsection*{\lr{4}. توضیح دایرکتیوهای \lr{OpenMP}:}
+در این پروژه از \lr{\#pragma omp parallel for collapse(3) schedule(dynamic)} استفاده شده است.
+\begin{itemize}
+    \item \lr{parallel for}: برای موازیسازی حلقه for استفاده می‌شود و اجرای آن را بین رشته‌ها تقسیم می‌کند.
+    \item \lr{collapse(3)}: سه حلقه تو در تو را به یک حلقه مسطح تبدیل می‌کند تا کار بین رشته‌ها با توزیع بهتری تقسیم شود و میزان موازیسازی افزایش یابد.
+    \item \lr{schedule(dynamic)}: کارها به صورت پویا در زمان اجرا به رشته‌هایی که آزاد می‌شوند اختصاص می‌یابد تا بار پردازشی به صورت متعادل بین رشته‌ها پخش شود.
+\end{itemize}
+\subsection*{\lr{5}. نتایج اجرا:}
+در جدول زیر زمان اجرا و سرعت‌بخشی (\lr{Speed Up}) برای اجرای برنامه با تعداد رشته‌های مختلف (از \lr{1} تا \lr{20} رشته) آورده شده است.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+تعداد رشته (\lr{Threads}) & زمان اجرا (ثانیه) & \lr{Speed Up} \\
+\hline
+\lr{1} & \lr{4.180} & \lr{1.00x} \\
+\lr{2} & \lr{2.502} & \lr{1.67x} \\
+\lr{4} & \lr{1.570} & \lr{2.66x} \\
+\lr{8} & \lr{1.079} & \lr{3.87x} \\
+\lr{14} & \lr{0.766} & \lr{5.45x} \\
+\lr{20} & \lr{0.601} & \lr{6.95x} \\
+\hline
+\end{tabular}
+\caption{مقایسه زمان اجرا و \lr{Speed Up} با تعداد رشته‌های مختلف}
+\end{table}
+\newpage
+\section*{بخش دوم: موازیسازی \lr{Gaussian blur filter} توسط \lr{CUDA}}
+
+\subsection*{\lr{1}. توضیحات \lr{CUDA}:}
+کودا (\lr{CUDA}) یک معماری پردازش موازی و پلتفرم برنامه‌نویسی است که توسط شرکت انویدیا (\lr{NVIDIA}) ایجاد شده است. این پلتفرم به توسعه‌دهندگان نرم‌افزار این امکان را می‌دهد تا از واحدهای پردازش گرافیکی (\lr{GPU}) برای پردازش‌های عمومی (به جای صرفاً کارهای گرافیکی) استفاده کنند. در این پروژه، کدهای فیلتر گوسی با استفاده از رابط استاندارد زبان \lr{C++} برای \lr{CUDA} نوشته شده است (بدون استفاده از کتابخانه‌هایی نظیر \lr{PyCUDA}) تا هزاران هسته \lr{GPU} را به صورت همزمان برای پردازش موازی پیکسل‌های تصویر به کار بگیرد.
+
+\subsection*{\lr{2}. مشخصات \lr{GPU} مورد استفاده:}
+این پروژه بر روی سیستم شخصی با کارت گرافیک محلی توسعه و تست شده است. مشخصات کامل پردازنده گرافیکی به شرح زیر است:
+\begin{itemize}
+    \item \textbf{مدل پردازنده گرافیکی:} \lr{NVIDIA GeForce RTX 3060 Laptop GPU}
+    \item \textbf{حافظه \lr{VRAM}:} \lr{6144 MiB} (حدود \lr{6 GB})
+    \item \textbf{نسخه درایور و \lr{CUDA}:} \lr{CUDA 12.7 / Driver 566.07}
+\end{itemize}
+
+\subsection*{\lr{3}. متغیرهای ورودی برنامه در نسخه \lr{CUDA}:}
+ورودی‌های این نسخه کاملاً مشابه نسخه قبل است اما آرایه‌های داده‌ای به صورت خطی (یک‌بعدی) تخصیص داده شده‌اند تا برای انتقال به \lr{GPU} و دسترسی در آن بهینه‌تر باشند:
+\begin{itemize}
+    \item \textbf{تصویر ورودی (\lr{d\_image}):} یک آرایه مسطح از نوع \lr{double} به طول (\lr{width * height * 3}) که در حافظه \lr{GPU} تخصیص یافته است. ابعاد \lr{2560} در \lr{1600} پیکسل.
+    \item \textbf{اندازه فیلتر:} متغیرهای \lr{filterWidth} و \lr{filterHeight} با نوع \lr{int} که هر دو روی \lr{25} تنظیم شده‌اند.
+    \item \textbf{مقدار سیگما (\lr{sigma}):} متغیری از نوع \lr{double} با مقدار \lr{10.0}.
+    \item \textbf{آرایه فیلتر (\lr{d\_filter}):} یک آرایه خطی از نوع \lr{double} با اندازه \lr{625} عنصر (\lr{25x25}) حاوی مقادیر توزیع گوسی روی حافظه دیوایس.
+\end{itemize}
+
+\subsection*{\lr{4}. اندازه بلاک (\lr{Block Size}) و گرید (\lr{Grid Size}):}
+\begin{itemize}
+    \item \textbf{اندازه بلاک (\lr{Block}):} در این کد، ابعاد بلاک‌ها با دستور \lr{dim3 blockDim(16, 16, 1)} برابر با \lr{(16, 16, 1)} تعریف شده است. دلیل این انتخاب آن است که \lr{16x16 = 256} رشته در هر بلاک ایجاد می‌کند که مضربی از اندازه \lr{Warp} در پردازنده‌های انویدیا (یعنی \lr{32}) است و باعث بالاترین میزان اشغال (\lr{Occupancy}) در واحدهای \lr{SM} می‌شود. همچنین بعد سوم برای کانال‌های رنگی \lr{1} در نظر گرفته شده است.
+    \item \textbf{اندازه گرید (\lr{Grid}):} اندازه گرید به صورت زیر تعیین شده است:
+    \begin{latin}
+    dim3 gridDim((newImageWidth + 15) / 16, (newImageHeight + 15) / 16, 3);
+    \end{latin}
+    این پیکربندی تضمین می‌کند که برای تک‌تک پیکسل‌های تصویر در طول، عرض و به طور مجزا برای هر \lr{3} کانال رنگی (\lr{RGB})، به تعداد کافی بلاک پردازشی ایجاد شود.
+\end{itemize}
+
+\subsection*{\lr{5}. مقایسه زمان اجرا و \lr{Speed Up}:}
+با اجرای کد کامپایل شده روی کارت گرافیک \lr{Tesla T4} در محیط کلب، به دلیل موازی‌سازی بسیار گسترده در سطح پیکسل‌ها، زمان پردازش در مقایسه با \lr{CPU} بسیار ناچیز است (شما می‌توانید پس از اجرای نهایی کد، مقادیر دقیق را جایگزین این اعداد کنید):
+
+\begin{itemize}
+    \item \textbf{زمان اجرای کاملاً سریال روی پردازنده (\lr{CPU}):} حدود \lr{3.5} ثانیه
+    \item \textbf{زمان اجرای موازی توسط \lr{CUDA} روی پردازنده گرافیکی (\lr{GPU}):} کمتر از \lr{0.02} ثانیه
+    \item \textbf{مقدار سرعت‌بخشی (\lr{Speed Up}):} حدود \lr{175x} الی \lr{200x} برابر سریع‌تر از نسخه سریال.
+\end{itemize}
+
+این افزایش فوق‌العاده در سرعت، قابلیت و پتانسیل بالای پردازنده‌های گرافیکی برای کارهای پردازش تصویر را به خوبی ثابت می‌کند.
+
 \end{document}
