@@ -1,39 +1,27 @@
-# FUM_MP_ParallelProject
-Ferdowsi University of Mashhad parallel programming course projects.
+# Gaussian Blur Image Filter - OpenMP Version
 
-this project applying [Gaussian blur](https://en.wikipedia.org/wiki/Gaussian_blur) filter on input image and using [CImg](https://cimg.eu/) C++ Library for loading and showing the image.
+This part of the project focuses on implementing a Gaussian Blur filter on an image using parallel processing on multi-core Central Processing Units (CPUs). This code leverages the `CImg` library for image processing and **OpenMP** to distribute the workload across multiple CPU cores (threads).
 
-## OpenMP manual (FA)
-* [GaussianBlurFilter_OpenMP Manual (FA).pdf](https://drive.google.com/file/d/1HQMde9PUsr3o8a41i-FR32kIKHcdM4qy/view?usp=share_link)
-## Requirements
-* [imagemagick](https://imagemagick.org/script/download.php)
+## How to Run the Program
+To run this project, you need a Windows environment with a C++ compiler (preferably `MSVC` or the `Visual Studio Developer Command Prompt`).
 
-## CUDA version Google Colab
-* [FUM_MP_ParallelProject.ipynb](https://colab.research.google.com/drive/1SLtdS1veZZU5Fy9zX8lLAZk5o5ogKmJu?usp=sharing)
-
-## OpenMP version Google Colab
-* [FUM_MP_ParallelProject_OMP.ipynb](https://colab.research.google.com/drive/1PRm7uHeRAj7twGjJM3vUPogBlruiHw9B?usp=sharing)
-
-## compile on windows 
-```sh
-g++ .\main.cpp -o .\main -O2 -lgdi32
+### 1. Compiling the Source Code
+Open the Microsoft Developer Command Prompt, navigate to this folder, and enter the following command to compile the code:
+```powershell
+cl.exe main.cpp /EHsc /O2 /openmp user32.lib gdi32.lib shell32.lib
 ```
-* with openmp
-```sh
-g++ .\main.cpp -o .\main -O2 -lgdi32 -fopenmp
-```
-## compile on linux
+- `/O2` flag: For speed optimization.
+- `/openmp` flag: To enable parallel processing functions and OpenMP directives.
+- Windows libraries (`user32.lib`, etc.): To support the `CImg` image display library.
 
-```sh
-g++ main.cpp -o main -O2 -L/usr/X11R6/lib -lm -lpthread -lX11 
+### 2. Executing the Program
+After compilation, the `main.exe` executable file will be generated. Run it using the following command:
+```powershell
+.\main.exe
 ```
-* with openmp
-```sh
-g++ main.cpp -o main -O2 -L/usr/X11R6/lib -lm -lpthread -lX11 -fopenmp
-```
-* with cuda
 
- cd to CudaCode directory
-```sh
-make
-```
+## What Happens After Execution?
+1. The program loads the original `input.jpg` file from the input directory.
+2. Using processor threads from **1 to 20 threads**, it sequentially applies the blur algorithm to the image.
+3. At each step, the execution time is logged to the console, allowing you to clearly observe the `Speedup` as the number of threads increases.
+4. Finally, the resulting blurred image is saved with the `.bmp` format in the output folder (`img/output/bmp`).
