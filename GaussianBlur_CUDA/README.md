@@ -3,22 +3,17 @@
 This part of the project presents the implementation of the Gaussian Blur algorithm on the Graphics Processing Unit (GPU) using **NVIDIA CUDA** technology. Thanks to the thousands of processing cores available on the graphics card, the processing speed of this program is significantly higher than that of CPU-based versions.
 
 ## How to Run the Program
-To run this project, you need a Windows operating system, an NVIDIA graphics card, the installed `CUDA Toolkit`, and the `nvcc` compiler.
+To make running this project as easy as possible, an automated batch script (`run.bat`) is provided. You need a Windows operating system, an NVIDIA graphics card, and the `CUDA Toolkit` installed.
 
-### 1. Compiling the Source Code
-Open the Developer Command Prompt or Windows CMD (equipped with CUDA environment variables), navigate to this folder, and enter the following command:
+### Using the Automated Script
+Simply double-click the `run.bat` file in this folder, or run it from the command line:
 ```powershell
-nvcc -o main.exe main.cu -O3 user32.lib gdi32.lib shell32.lib
+.\run.bat
 ```
-- `-O3` flag: For maximum optimization of the compiled code.
-- Windows libraries (`user32.lib`, etc.): To support the `CImg` library for managing windows and image files.
-
-### 2. Executing the Program
-After compilation, the program is ready to receive the input image path and output save path:
-```powershell
-.\main.exe "img/input/jpg/input.jpg" "img/output/output.jpg"
-```
-*Note: Failing to pass arguments to the program may cause errors, so make sure to provide the paths as shown in the command above.*
+This script will automatically:
+1. Load the required Visual Studio Developer and CUDA environment variables.
+2. Compile the source code using the `nvcc` compiler with the necessary flags (`-O3` and linking `user32.lib` etc.).
+3. Execute the compiled `main.exe` program and pass the required image paths automatically.
 
 ## What Happens After Execution?
 1. The program reads the specified image.

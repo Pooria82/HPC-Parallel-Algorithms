@@ -3,21 +3,17 @@
 This section is the most advanced part of the parallelization projects. The `Barnes-Hut` algorithm is designed for simulating the gravitational forces of cosmic bodies ($N$-Body) with an algorithmic complexity of $O(N \log N)$. Since this algorithm combines irregular tree structures (suitable for the CPU) and repetitive gravity calculations (suitable for the GPU), it features a **Hybrid** implementation combining OpenMP and CUDA technologies.
 
 ## How to Run the Program
-You need the `CUDA Toolkit` installed and a compatible Windows environment (Visual Studio developer environment).
+To make running this project as easy as possible, an automated batch script (`run.bat`) is provided. You need the `CUDA Toolkit` installed and a compatible Windows environment.
 
-### 1. Compiling the Source Code
-The files for this section are split (`.cpp` for the processor and `.cu` for the graphics card). Using the Visual Studio Command Line environment, copy and execute the following command exactly:
+### Using the Automated Script
+Simply double-click the `run.bat` file in this folder, or run it from the command line:
 ```powershell
-nvcc main.cpp CPU_Tree.cpp GPU_Force.cu -o BarnesHut.exe -O3 -Xcompiler "/openmp" -use_fast_math
+.\run.bat
 ```
-- `-Xcompiler "/openmp"` flag: Ensures that `nvcc` correctly passes the OpenMP directives found in the processor files to the underlying C++ compiler (`cl.exe`).
-- `-use_fast_math` flag: Applies faster mathematical calculations on the graphics card (e.g., faster inverse square roots in gravity formulas).
-
-### 2. Executing the Program
-After compilation, the program is ready to run:
-```powershell
-.\BarnesHut.exe
-```
+This script will automatically:
+1. Load the required Visual Studio Developer and CUDA environment variables.
+2. Compile both the CPU and GPU source files using `nvcc` with the necessary flags (`-O3`, `-Xcompiler "/openmp"`, and `-use_fast_math`).
+3. Execute the compiled `BarnesHut.exe` simulation program immediately.
 
 ## What Happens After Execution?
 1. The program generates the 3D coordinates and masses of **200,000 spatial particles** randomly.

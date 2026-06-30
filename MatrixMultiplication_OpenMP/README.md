@@ -3,20 +3,17 @@
 In this section of the project, the computationally intensive operation of multiplying two large matrices is implemented on multi-core processors (CPUs). It uses **OpenMP** technology to distribute the mathematical operations across multiple CPU cores, which leads to a significant increase in execution speed on powerful processors.
 
 ## How to Run the Program
-To run this project, you need a Windows environment with a C++ compiler capable of supporting OpenMP directives.
+To make running this project as easy as possible, an automated batch script (`run.bat`) is provided. You need a Windows environment with a C++ compiler (like `MSVC`).
 
-### 1. Compiling the Source Code
-Open a developer command-line terminal (like `Developer Command Prompt` in Visual Studio) and enter the following command to build the program:
+### Using the Automated Script
+Simply double-click the `run.bat` file in this folder, or run it from the command line:
 ```powershell
-cl.exe main.cpp /EHsc /O2 /openmp
+.\run.bat
 ```
-- `/openmp` flag: Instructs the compiler to process `#pragma omp` control lines and enable multithreaded execution.
-
-### 2. Executing the Program
-After compilation, the `main.exe` program is generated. Run it using the following command:
-```powershell
-.\main.exe
-```
+This script will automatically:
+1. Load the Visual Studio Developer Command Prompt variables.
+2. Compile the source code with the necessary flags (`/O2` and `/openmp`).
+3. Execute the compiled `main.exe` program immediately.
 
 ## What Happens After Execution?
 1. The program automatically generates two extremely large random matrices (with dimensions 1500x2000 and 2000x1800) containing floating-point values.

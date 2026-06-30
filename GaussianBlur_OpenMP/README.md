@@ -3,22 +3,17 @@
 This part of the project focuses on implementing a Gaussian Blur filter on an image using parallel processing on multi-core Central Processing Units (CPUs). This code leverages the `CImg` library for image processing and **OpenMP** to distribute the workload across multiple CPU cores (threads).
 
 ## How to Run the Program
-To run this project, you need a Windows environment with a C++ compiler (preferably `MSVC` or the `Visual Studio Developer Command Prompt`).
+To make running this project as easy as possible, an automated batch script (`run.bat`) is provided. You need a Windows environment with a C++ compiler (like `MSVC`).
 
-### 1. Compiling the Source Code
-Open the Microsoft Developer Command Prompt, navigate to this folder, and enter the following command to compile the code:
+### Using the Automated Script
+Simply double-click the `run.bat` file in this folder, or run it from the command line:
 ```powershell
-cl.exe main.cpp /EHsc /O2 /openmp user32.lib gdi32.lib shell32.lib
+.\run.bat
 ```
-- `/O2` flag: For speed optimization.
-- `/openmp` flag: To enable parallel processing functions and OpenMP directives.
-- Windows libraries (`user32.lib`, etc.): To support the `CImg` image display library.
-
-### 2. Executing the Program
-After compilation, the `main.exe` executable file will be generated. Run it using the following command:
-```powershell
-.\main.exe
-```
+This script will automatically:
+1. Load the Visual Studio Developer Command Prompt variables.
+2. Compile the source code with the necessary flags (`/O2`, `/openmp`, and linking `user32.lib` etc.).
+3. Execute the compiled `main.exe` program immediately.
 
 ## What Happens After Execution?
 1. The program loads the original `input.jpg` file from the input directory.
