@@ -80,8 +80,15 @@ void freeImage(double ***img, int width, int height)
 
 int main(int argc, char const *argv[])
 {
+    string inputFile = "img/input/jpg/input.jpg";
+    string outputFile = "img/output/bmp/input.bmp";
+    if (argc >= 3) {
+        inputFile = argv[1];
+        outputFile = argv[2];
+    }
+
     //Read input image
-    CImg<unsigned char> originalImage("img/input.bmp");
+    CImg<unsigned char> originalImage(inputFile.c_str());
     /*
       For store RGB image data in 3d double array
       kernel[k][x][y]
@@ -166,9 +173,9 @@ int main(int argc, char const *argv[])
 
             image.normalize(0, 255);
             // Save blurred image to file
-            image.save("img/output.bmp");
+            image.save(outputFile.c_str());
             cout << "============================================" << endl;
-            cout << "Blurred image saved to img/output.bmp" << endl;
+            cout << "Blurred image saved to " << outputFile << endl;
         }
 
         // Free result memory for all iterations except the last (already used)

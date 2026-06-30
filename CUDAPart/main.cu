@@ -1,8 +1,9 @@
 #include <iostream>
+#define _USE_MATH_DEFINES
 #include <cmath>
 #include <chrono>
 #define cimg_display 0
-#include "CImg.h" // Assuming CImg.h is available in the include path or local dir
+#include "cimg/CImg.h" // Assuming CImg.h is available in the include path or local dir
 
 using namespace cimg_library;
 using namespace std;
@@ -79,8 +80,15 @@ __global__ void applyFilterKernel(double *image, double *filter, double *newImag
 
 int main(int argc, char const *argv[])
 {
+    string inputFile = "img/input/jpg/input.jpg";
+    string outputFile = "img/output/bmp/input.bmp";
+    if (argc >= 3) {
+        inputFile = argv[1];
+        outputFile = argv[2];
+    }
+    
     // Read input image
-    CImg<unsigned char> originalImage("img/input.bmp");
+    CImg<unsigned char> originalImage(inputFile.c_str());
 
     int width = originalImage.width();
     int height = originalImage.height();
@@ -124,24 +132,35 @@ int main(int argc, char const *argv[])
     size_t newImageSize = 3 * newImageWidth * newImageHeight * sizeof(double);
 
     // Allocate Device Memory
-    cudaMalloc(&d_image, imageSize);
-    cudaMalloc(&d_filter, filterSize);
-    cudaMalloc(&d_newImage, newImageSize);
+    cudaError_t errMalloc1 = cudaMalloc(&d_image, imageSize);
+    cudaError_t errMalloc2 = cudaMalloc(&d_filter, filterSize);
+    cudaError_t errMalloc3 = cudaMalloc(&d_newImage, newImageSize);
+
+    if (errMalloc1 != cudaSuccess || errMalloc2 != cudaSuccess || errMalloc3 != cudaSuccess) {
+        cout << "CUDA Error during cudaMalloc: " << cudaGetErrorString(cudaGetLastError()) << endl;
+        cout << "Please update your NVIDIA Display Driver to support this CUDA version." << endl;
+        return 1;
+    }
 
     // Copy data from Host to Device
     cudaMemcpy(d_image, h_image, imageSize, cudaMemcpyHostToDevice);
     cudaMemcpy(d_filter, h_filter, filterSize, cudaMemcpyHostToDevice);
 
     // Define Grid and Block Dimensions
-    // Each block contains 16x16 threads for X and Y, and 1 for Z. 
     dim3 blockDim(16, 16, 1);
     dim3 gridDim((newImageWidth + blockDim.x - 1) / blockDim.x, 
                  (newImageHeight + blockDim.y - 1) / blockDim.y, 
                  3); // 3 channels
 
     auto start_cuda = chrono::high_resolution_clock::now();
+    
     // Launch Kernel
     applyFilterKernel<<<gridDim, blockDim>>>(d_image, d_filter, d_newImage, width, height, filterWidth, filterHeight, newImageWidth, newImageHeight);
+    
+    cudaError_t err = cudaGetLastError();
+    if (err != cudaSuccess) {
+        cout << "CUDA Error during kernel launch: " << cudaGetErrorString(err) << endl;
+    }
     
     // Wait for GPU to finish before stopping timer
     cudaDeviceSynchronize();
@@ -164,8 +183,8 @@ int main(int argc, char const *argv[])
                 image_out(x, y, 0, k) = (unsigned char)h_result_cuda[k * (newImageWidth * newImageHeight) + x * newImageHeight + y];
 
     image_out.normalize(0, 255);
-    image_out.save("img/output_cuda.bmp");
-    cout << "Blurred image saved to img/output_cuda.bmp" << endl;
+    image_out.save(outputFile.c_str());
+    cout << "Blurred image saved to " << outputFile << endl;
 
     // Free memory
     cudaFree(d_image);
