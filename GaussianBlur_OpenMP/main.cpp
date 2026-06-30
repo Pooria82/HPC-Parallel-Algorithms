@@ -1,3 +1,4 @@
+#define _USE_MATH_DEFINES
 #define cimg_display 0
 #ifdef _WIN32
 #include "cimg\CImg.h"
