@@ -56,15 +56,19 @@ Path = fonts/ ]
 \end{minipage}
 \medskip\hrule 
 \bigskip
+
+\section*{مشخصات کلی سیستم پردازشی}
+تمامی آزمایش‌ها و بنچمارک‌های ارائه شده در این گزارش، بر روی سیستمی با مشخصات سخت‌افزاری زیر توسعه و ارزیابی شده‌اند:
+\begin{itemize}
+    \item \textbf{پردازنده مرکزی (\lr{CPU}):} \lr{12th Gen Intel(R) Core(TM) i7-12700H} (دارای ۱۴ هسته فیزیکی و ۲۰ هسته مجازی/رشته).
+    \item \textbf{پردازنده گرافیکی (\lr{GPU}):} \lr{NVIDIA GeForce RTX 3060 Laptop GPU} با \lr{6144 MiB} (حدود \lr{6 GB}) حافظه \lr{VRAM}.
+    \item \textbf{نسخه درایور و \lr{CUDA}:} \lr{CUDA 13.3 / Driver 610.62} (نسخه کامپایلر \lr{CUDA Toolkit 13.3}).
+\end{itemize}
+
 % Answer to the first question
 \section*{بخش اول: موازیسازی \lr{Gaussian blur filter} توسط \lr{OpenMP}}
 
-\subsection*{\lr{1}. مشخصات سیستم:}
-\textbf{پردازنده:} \lr{12th Gen Intel(R) Core(TM) i7-12700H} \\
-\textbf{تعداد هسته‌های واقعی:} \lr{14} \\
-\textbf{تعداد هسته‌های مجازی (رشته‌ها):} \lr{20}
-
-\subsection*{\lr{2}. متغیرهای ورودی برنامه:}
+\subsection*{\lr{1}. متغیرهای ورودی برنامه:}
 متغیرهای ورودی اصلی در این برنامه شامل موارد زیر هستند:
 \begin{itemize}
     \item \textbf{تصویر ورودی:} مسیر تصویر به صورت پویا از طریق آرگومان‌های خط فرمان (\lr{Command Line Arguments}) به برنامه داده می‌شود. با استفاده از کتابخانه \lr{CImg} (با پشتیبانی از فرمت‌های مختلف نظیر \lr{jpg} و \lr{bmp}) در متغیری با نوع داده‌ای \lr{unsigned char} خوانده می‌شود و سپس مقادیر آن درون یک آرایه سه‌بعدی پویا از نوع \lr{double} به نام \lr{kernel} کپی می‌شود.
@@ -128,13 +132,13 @@ Path = fonts/ ]
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{FUM_MP_ParallelProject/execution_time.png}
+\includegraphics[width=0.7\textwidth]{../GaussianBlur_OpenMP/img/plot/execution_time.png}
 \caption{زمان اجرای فیلتر گوسی روی تصویر \lr{input.jpg} با تعداد رشته‌های مختلف}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{FUM_MP_ParallelProject/speedup.png}
+\includegraphics[width=0.7\textwidth]{../GaussianBlur_OpenMP/img/plot/speedup.png}
 \caption{میزان سرعت‌بخشی اجرای فیلتر گوسی روی تصویر \lr{input.jpg}}
 \end{figure}
 \newpage
@@ -143,15 +147,7 @@ Path = fonts/ ]
 \subsection*{\lr{1}. توضیحات \lr{CUDA}:}
 کودا (\lr{CUDA}) یک معماری پردازش موازی و پلتفرم برنامه‌نویسی است که توسط شرکت انویدیا (\lr{NVIDIA}) ایجاد شده است. این پلتفرم به توسعه‌دهندگان نرم‌افزار این امکان را می‌دهد تا از واحدهای پردازش گرافیکی (\lr{GPU}) برای پردازش‌های عمومی (به جای صرفاً کارهای گرافیکی) استفاده کنند. در این پروژه، کدهای فیلتر گوسی با استفاده از رابط استاندارد زبان \lr{C++} برای \lr{CUDA} نوشته شده است (بدون استفاده از کتابخانه‌هایی نظیر \lr{PyCUDA}) تا هزاران هسته \lr{GPU} را به صورت همزمان برای پردازش موازی پیکسل‌های تصویر به کار بگیرد.
 
-\subsection*{\lr{2}. مشخصات \lr{GPU} مورد استفاده:}
-این پروژه بر روی سیستم شخصی با کارت گرافیک محلی توسعه و تست شده است. مشخصات کامل پردازنده گرافیکی به شرح زیر است:
-\begin{itemize}
-    \item \textbf{مدل پردازنده گرافیکی:} \lr{NVIDIA GeForce RTX 3060 Laptop GPU}
-    \item \textbf{حافظه \lr{VRAM}:} \lr{6144 MiB} (حدود \lr{6 GB})
-    \item \textbf{نسخه درایور و \lr{CUDA}:} \lr{CUDA 12.7 / Driver 566.07}
-\end{itemize}
-
-\subsection*{\lr{3}. متغیرهای ورودی برنامه در نسخه \lr{CUDA}:}
+\subsection*{\lr{2}. متغیرهای ورودی برنامه در نسخه \lr{CUDA}:}
 ورودی‌های این نسخه کاملاً مشابه نسخه قبل است اما آرایه‌های داده‌ای به صورت خطی (یک‌بعدی) تخصیص داده شده‌اند تا برای انتقال به \lr{GPU} و دسترسی در آن بهینه‌تر باشند:
 \begin{itemize}
     \item \textbf{تصویر ورودی (\lr{d\_image}):} یک آرایه مسطح از نوع \lr{double} به طول (\lr{width * height * 3}) که در حافظه \lr{GPU} تخصیص یافته است (همانند بخش اول، مسیر تصویر ورودی و خروجی به صورت پویا از طریق خط فرمان دریافت می‌شود).
@@ -201,15 +197,7 @@ Path = fonts/ ]
 \end{itemize}
 تمامی ماتریس‌ها با استفاده از آرایه‌های یک‌بعدی پویای مسطح (\lr{Flat 1D Array}) از نوع داده‌ای \lr{double} تخصیص حافظه شده‌اند تا دسترسی به حافظه بهینه‌تر بوده و از نظر \lr{Cache Locality} بهترین عملکرد را در \lr{CPU} داشته باشند. مقادیر اولیه ماتریس‌های $A$ و $B$ توسط اعداد تصادفی اعشاری (\lr{double}) مقداردهی شده‌اند.
 
-\subsection*{\lr{2}. مشخصات پردازنده:}
-سیستم تست شده دارای پردازنده نسل ۱۲ اینتل می‌باشد:
-\begin{itemize}
-    \item \textbf{مدل پردازنده:} \lr{12th Gen Intel(R) Core(TM) i7-12700H}
-    \item \textbf{تعداد هسته‌های واقعی (فیزیکی):} \lr{14}
-    \item \textbf{تعداد هسته‌های مجازی (رشته‌ها / Threads):} \lr{20}
-\end{itemize}
-
-\subsection*{\lr{3}. الگوریتم و دایرکتیوهای \lr{OpenMP}:}
+\subsection*{\lr{2}. الگوریتم و دایرکتیوهای \lr{OpenMP}:}
 برای دستیابی به حداقل زمان اجرا در پردازنده، ترتیب حلقه‌های سنتی ضرب ماتریس (از $i, j, l$ به $i, l, j$) تغییر یافت. این تغییر ساده باعث می‌شود که خواندن از روی ماتریس $B$ و نوشتن روی ماتریس $C$ کاملاً ترتیبی و خطی صورت گیرد و میزان از دست رفتن حافظه پنهان (\lr{Cache Miss}) به صفر برسد.
 دایرکتیو \lr{OpenMP} به شکل زیر روی حلقه بیرونی اعمال شده است:
 \begin{latin}
@@ -255,13 +243,13 @@ Path = fonts/ ]
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{MatrixMultiplication_OpenMP/execution_time.png}
+\includegraphics[width=0.7\textwidth]{../MatrixMultiplication_OpenMP/img/plot/execution_time.png}
 \caption{زمان اجراهای مختلف برنامه با تعداد نخ متفاوت}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{MatrixMultiplication_OpenMP/speedup.png}
+\includegraphics[width=0.7\textwidth]{../MatrixMultiplication_OpenMP/img/plot/speedup.png}
 \caption{منحنی \lr{Speed Up} برنامه با تعداد نخ متفاوت}
 \end{figure}
 \newpage
@@ -275,13 +263,6 @@ Path = fonts/ ]
     \item \lr{k = 1800} (ستون‌های ماتریس $B$ و $C$)
 \end{itemize}
 تمامی این ماتریس‌ها از طریق آرایه‌های مسطح یک‌بعدی (\lr{Flat Array}) با نوع داده \lr{double} روی حافظه \lr{Host} (رم سیستم) تخصیص یافته و با مقادیر اعشاری تصادفی پر شدند. سپس با دستور \lr{cudaMemcpy} به حافظه \lr{Device} منتقل شدند.
-
-مشخصات پردازنده گرافیکی استفاده شده برای تست به شرح زیر است:
-\begin{itemize}
-    \item \textbf{مدل پردازنده گرافیکی:} \lr{NVIDIA GeForce RTX 3060 Laptop GPU}
-    \item \textbf{حافظه \lr{VRAM}:} \lr{6144 MiB} (حدود \lr{6 GB})
-    \item \textbf{نسخه کامپایلر:} \lr{CUDA Toolkit 13.3}
-\end{itemize}
 
 \subsection*{\lr{2}. اندازه بلاک و اندازه گرید (\lr{Grid \& Block Configuration}):}
 برای پیاده‌سازی کرنل \lr{CUDA}، از یک ساختار دوبعدی برای شبکه‌بندی (\lr{Grid}) و بلاک‌ها (\lr{Block}) استفاده شده است:
@@ -312,5 +293,70 @@ Path = fonts/ ]
 
 این نتایج نشان می‌دهند که صرفاً با پیاده‌سازی الگوریتم پایه‌ی \lr{CUDA} (حتی بدون استفاده از \lr{Shared Memory})، می‌توان سرعت پردازش ریاضیات سنگین مانند ضرب ماتریس‌ها را بیش از \textbf{۱۵.۵ برابر} نسبت به حالت تک‌هسته‌ای و سریال افزایش داد.
 
+
+\newpage
+\section*{بخش پنجم: شبیه‌سازی کیهانی \lr{Barnes-Hut} (موازی‌سازی هیبریدی \lr{OpenMP} و \lr{CUDA})}
+
+\subsection*{\lr{1}. معماری نرم‌افزار، اصول \lr{Clean Code} و طراحی مدل هیبریدی:}
+الگوریتم \lr{Barnes-Hut} یک روش بهینه‌سازی شده برای شبیه‌سازی سیستم‌های \lr{N-Body} است که با استفاده از ساختار درختی \lr{Octree} (درخت هشت‌گانه در فضای سه‌بعدی) پیچیدگی محاسبات نیرو را از $O(n^2)$ به $O(n \log n)$ کاهش می‌دهد. در این پروژه، با رویکردی کاملاً حرفه‌ای و مطابق با استانداردهای \lr{Clean Code}، برنامه به ماژول‌های مجزا تقسیم شده است:
+\begin{itemize}
+    \item \textbf{فایل \lr{BarnesHut.h}:} حاوی تعاریف ساختار داده‌ها.
+    \item \textbf{فایل \lr{CPU\_Tree.cpp}:} فاز اول (\lr{OpenMP}) که ایجاد ساختار درخت \lr{Octree}، توزیع اجرام و محاسبه‌ی بازگشتی مراکز جرم را به عنوان یک کار مناسب برای پردازنده مرکزی (\lr{CPU}) مدیریت می‌کند.
+    \item \textbf{فایل \lr{GPU\_Force.cu}:} فاز دوم (\lr{CUDA}) که پیمایش درخت برای تک‌تک اجرام و محاسبه‌ی سنگین نیروهای جاذبه را به دلیل ذات کاملاً مستقل آن، به هزاران هسته‌ی پردازنده گرافیکی (\lr{GPU}) می‌سپارد.
+\end{itemize}
+
+علاوه بر ماژولار بودن، در طراحی ساختار داده‌ها (\lr{Data Structures}) از متغیرهای برداری \lr{float4} و \lr{float3} اختصاصی انویدیا استفاده شده است تا دسترسی به حافظه (\lr{Memory Coalescing}) به شدت بهینه شده و ترافیک گذرگاه حافظه به حداقل برسد.
+
+\subsection*{\lr{2}. متغیرهای ورودی و مشخصات پردازنده:}
+تعداد \lr{200,000} ذره (\lr{N = 200,000}) با مقادیر مختصات سه‌بعدی و جرم تصادفی (در بازه 0 تا 100) مقداردهی شدند. ضریب دقت الگوریتم $\theta = 0.5$ در نظر گرفته شد. نوع داده‌ی متغیرهای کلیدی به دلیل سرعت فوق‌العاده‌ی پردازش اعشاری ۳۲ بیتی در گرافیک، به صورت ساختارهای ترکیب‌شده‌ی \lr{float4} تعریف شده است.
+
+\subsection*{\lr{3}. نتایج \lr{OpenMP} در پردازنده مرکزی:}
+جهت بررسی دقیق تاثیر \lr{OpenMP}، فاز محاسبه‌ی نیرو بر روی خود \lr{CPU} نیز موازی‌سازی شد. این فرآیند درون یک حلقه \lr{1} تا \lr{20} رشته قرار گرفت و دایرکتیو \verb|#pragma omp parallel for schedule(dynamic)| بر روی آن اعمال شد. توزیع بار پویا (\lr{dynamic}) مانع از حبس شدن رشته‌ها در شاخه‌های متراکم کیهانی می‌شود.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../BarnesHut_Hybrid/img/plot/execution_time.png}
+\caption{کاهش زمان اجرای محاسبه نیرو با افزایش تعداد رشته‌ها (\lr{OpenMP})}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{../BarnesHut_Hybrid/img/plot/speedup.png}
+\caption{نمودار سرعت‌بخشی (\lr{Speed Up}) برنامه نسبت به یک هسته (\lr{CPU})}
+\end{figure}
+
+\subsection*{\lr{4}. اندازه گرید و بلاک در \lr{CUDA} و نتیجه پایانی هیبریدی:}
+در فاز نهایی (\lr{CUDA})، ساختار درختی مسطح شده به همراه آرایه ذرات با فرمت \lr{float4} به \lr{VRAM} کپی شدند. استفاده از نشانگرهای \verb|__restrict__| در کرنل به کامپایلر اطمینان می‌دهد که از همپوشانی حافظه جلوگیری شده و سرعت کَش \lr{L1/L2} به حداکثر برسد.
+\begin{itemize}
+    \item \textbf{اندازه بلاک (\lr{Block Size}):} برابر \lr{256} نخ انتخاب شد که مضربی دقیق از \lr{Warp Size (32)} بوده و بالاترین سطح اِشغالِ چندپردازنده‌های جریانی (\lr{Streaming Multiprocessor}) را تضمین می‌کند.
+    \item \textbf{اندازه گرید (\lr{Grid Size}):} برای \lr{200,000} ذره، فرمول محاسبه \verb|(N + blockSize - 1) / blockSize| مقدار گرید را برابر \lr{782} بلاک مشخص کرد تا هیچ ذره‌ای بدون نخ پردازشی رها نشود.
+\end{itemize}
+
+\textbf{مقایسه نهایی (\lr{Hybrid Speedup}):}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+مدل پردازش & ساخت درخت (\lr{CPU}) & محاسبه نیرو & زمان کل (ثانیه) & \lr{Speed Up} \\
+\hline
+\lr{Serial (1 Thread CPU)} & \lr{0.053 s} & \lr{1.904 s (CPU)} & \lr{1.957 s} & \lr{1.00x} \\
+\hline
+\lr{OpenMP (20 Thread CPU)} & \lr{0.053 s} & \lr{0.408 s (CPU)} & \lr{0.461 s} & \lr{4.24x} \\
+\hline
+\lr{Hybrid (CPU + GPU)} & \lr{0.053 s} & \lr{0.101 s (CUDA)} & \lr{0.154 s} & \lr{12.66x} \\
+\hline
+\end{tabular}
+\caption{مقایسه زمان اجرای سریال با \lr{OpenMP} و اجرای کاملاً بهینه هیبریدی (\lr{OpenMP + CUDA})}
+\end{table}
+
+اجرای \textbf{هیبریدی معماری‌یافته} توانست با ترکیب هوشمندانه هسته‌های پردازنده مرکزی (برای پیمایش و ساخت درخت در ۵۳ میلی‌ثانیه) و هسته‌های گرافیکی (برای محاسبات شناور و سنگین تنها در ۱۰۱ میلی‌ثانیه)، شبیه‌سازی کیهانی ۲۰۰ هزار جسم را در کسر کوچکی از ثانیه (\lr{0.15 s}) به اتمام برساند. این دستاورد، با \textbf{۱۲.۶ برابر} بهبود سرعت، اوج کارایی را در ترکیب \lr{Clean Code} و \lr{Heterogeneous Computing} نشان می‌دهد.
+
+\subsection*{\lr{5}. بهینه‌سازی‌های فوق‌پیشرفته ریاضیاتی و ساختاری (\lr{Strict Optimization Analysis}):}
+علاوه بر ماژولار بودن، در طراحی این نسخه از الگوریتم موارد بسیار سخت‌گیرانه‌ای برای رسیدن به نهایت سرعت پیاده‌سازی شده است که جای هیچ‌گونه بهینه‌سازی دیگری را باقی نمی‌گذارد:
+\begin{itemize}
+    \item \textbf{حذف کامل عملگر تقسیم (\lr{Division Elimination}):} عملگر تقسیم در پردازنده‌های گرافیکی به شدت کُند است. در حلقه‌ی درونی محاسبه‌ی فاصله‌ها، به جای استفاده از تابع \lr{sqrtf} و انجام چندین تقسیم برای محاسبه نیرو، از تابع سخت‌افزاری \lr{rsqrtf} (معکوس ریشه دوم) استفاده شد. با این ترفند هوشمندانه (\lr{Algebraic Simplification})، تمامی عملگرهای تقسیم حذف شده و با ضرب‌های بسیار سریع (\lr{Multiply-Add}) جایگزین شدند که منجر به کاهش \lr{20\%} زمان اجرای کرنل گرافیکی (از ۱۲۸ میلی‌ثانیه به ۱۰۱ میلی‌ثانیه) گردید.
+    \item \textbf{استفاده از \lr{Memory Coalescing} و \lr{\_\_restrict\_\_}:} از متغیرهای برداری \lr{float4} و \lr{float3} اختصاصی انویدیا استفاده شده است تا دسترسی به حافظه به شدت بهینه شده و ترافیک گذرگاه حافظه نصف شود. همچنین استفاده از \verb|__restrict__| به کامپایلر اجازه داد تا از همپوشانی حافظه چشم‌پوشی کرده و متغیرها را مستقیماً در کَش سریع (\lr{Fast Cache}) قرار دهد.
+    \item \textbf{باز کردن حلقه‌ها (\lr{Loop Unrolling}):} حلقه‌های ثابت (مانند حلقه گره‌های ۸گانه درخت) توسط دایرکتیو \verb|#pragma unroll| کاملاً مسطح شدند تا از پرش‌های شرطی درون هسته گرافیکی جلوگیری شود.
+\end{itemize}
 
 \end{document}

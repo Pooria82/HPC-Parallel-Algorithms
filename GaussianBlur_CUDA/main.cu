@@ -1,6 +1,8 @@
 #include <iostream>
 #define _USE_MATH_DEFINES
 #include <cmath>
+#include <cuda_runtime.h>
+#include <device_launch_parameters.h>
 #include <chrono>
 #define cimg_display 0
 #include "cimg/CImg.h" // Assuming CImg.h is available in the include path or local dir
