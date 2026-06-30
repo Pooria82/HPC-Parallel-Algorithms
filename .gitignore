@@ -84,8 +84,7 @@ Desktop.ini
 # ==============================================================================
 /Docs
 
-# Ignore all generated output images in both projects
-CUDAPart/img/output/bmp/*.bmp
-FUM_MP_ParallelProject/img/output/bmp/*.bmp
-# You can uncomment the line below if you want to ignore ALL output folders entirely
-# **/img/output/
+# Ignore all generated output images
+GaussianBlur_CUDA/img/output/*
+GaussianBlur_OpenMP/img/output/*
+**/img/output/*
