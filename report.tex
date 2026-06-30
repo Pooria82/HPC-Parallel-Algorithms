@@ -91,22 +91,52 @@ Path = fonts/ ]
 
 \begin{table}[htbp]
 \centering
+\resizebox{\textwidth}{!}{
 \begin{tabular}{|c|cc|cc|cc|}
 \hline
 تعداد رشته & \multicolumn{2}{c|}{\lr{index.jpg} (318x158)} & \multicolumn{2}{c|}{\lr{RE1LDN2.jpg} (1056x594)} & \multicolumn{2}{c|}{\lr{input.jpg} (2560x1600)} \\
 \cline{2-7}
 (\lr{Threads}) & زمان (ثانیه) & سرعت‌بخشی & زمان (ثانیه) & سرعت‌بخشی & زمان (ثانیه) & سرعت‌بخشی \\
 \hline
-\lr{1} & \lr{0.046} & \lr{1.00x} & \lr{0.672} & \lr{1.00x} & \lr{4.320} & \lr{1.00x} \\
-\lr{2} & \lr{0.027} & \lr{1.74x} & \lr{0.381} & \lr{1.76x} & \lr{2.577} & \lr{1.67x} \\
-\lr{4} & \lr{0.017} & \lr{2.76x} & \lr{0.235} & \lr{2.85x} & \lr{1.821} & \lr{2.37x} \\
-\lr{8} & \lr{0.012} & \lr{3.91x} & \lr{0.159} & \lr{4.22x} & \lr{1.187} & \lr{3.63x} \\
-\lr{14} & \lr{0.008} & \lr{5.87x} & \lr{0.113} & \lr{5.94x} & \lr{0.792} & \lr{5.45x} \\
-\lr{20} & \lr{0.006} & \lr{6.71x} & \lr{0.096} & \lr{7.00x} & \lr{0.660} & \lr{6.54x} \\
+\lr{1} & \lr{0.041} & \lr{1.00x} & \lr{0.624} & \lr{1.00x} & \lr{4.686} & \lr{1.00x} \\
+\lr{2} & \lr{0.025} & \lr{1.64x} & \lr{0.368} & \lr{1.70x} & \lr{2.768} & \lr{1.69x} \\
+\lr{3} & \lr{0.020} & \lr{2.05x} & \lr{0.287} & \lr{2.17x} & \lr{1.969} & \lr{2.38x} \\
+\lr{4} & \lr{0.016} & \lr{2.56x} & \lr{0.239} & \lr{2.61x} & \lr{1.688} & \lr{2.78x} \\
+\lr{5} & \lr{0.015} & \lr{2.73x} & \lr{0.214} & \lr{2.92x} & \lr{1.475} & \lr{3.18x} \\
+\lr{6} & \lr{0.013} & \lr{3.15x} & \lr{0.187} & \lr{3.34x} & \lr{1.397} & \lr{3.35x} \\
+\lr{7} & \lr{0.012} & \lr{3.42x} & \lr{0.173} & \lr{3.61x} & \lr{1.271} & \lr{3.69x} \\
+\lr{8} & \lr{0.011} & \lr{3.73x} & \lr{0.158} & \lr{3.95x} & \lr{1.193} & \lr{3.93x} \\
+\lr{9} & \lr{0.011} & \lr{3.73x} & \lr{0.147} & \lr{4.24x} & \lr{1.075} & \lr{4.36x} \\
+\lr{10} & \lr{0.009} & \lr{4.56x} & \lr{0.139} & \lr{4.49x} & \lr{1.012} & \lr{4.63x} \\
+\lr{11} & \lr{0.009} & \lr{4.56x} & \lr{0.129} & \lr{4.84x} & \lr{0.924} & \lr{5.07x} \\
+\lr{12} & \lr{0.009} & \lr{4.56x} & \lr{0.123} & \lr{5.07x} & \lr{0.877} & \lr{5.34x} \\
+\lr{13} & \lr{0.008} & \lr{5.13x} & \lr{0.121} & \lr{5.16x} & \lr{0.817} & \lr{5.74x} \\
+\lr{14} & \lr{0.008} & \lr{5.12x} & \lr{0.112} & \lr{5.57x} & \lr{0.765} & \lr{6.13x} \\
+\lr{15} & \lr{0.008} & \lr{5.13x} & \lr{0.109} & \lr{5.72x} & \lr{0.735} & \lr{6.38x} \\
+\lr{16} & \lr{0.007} & \lr{5.86x} & \lr{0.104} & \lr{6.00x} & \lr{0.693} & \lr{6.76x} \\
+\lr{17} & \lr{0.008} & \lr{5.12x} & \lr{0.098} & \lr{6.37x} & \lr{0.675} & \lr{6.94x} \\
+\lr{18} & \lr{0.007} & \lr{5.86x} & \lr{0.094} & \lr{6.64x} & \lr{0.646} & \lr{7.25x} \\
+\lr{19} & \lr{0.006} & \lr{6.83x} & \lr{0.091} & \lr{6.86x} & \lr{0.645} & \lr{7.27x} \\
+\lr{20} & \lr{0.009} & \lr{4.56x} & \lr{0.090} & \lr{6.93x} & \lr{0.609} & \lr{7.69x} \\
 \hline
 \end{tabular}
+}
 \caption{مقایسه زمان اجرا و \lr{Speed Up} با تعداد رشته‌های مختلف برای ۳ تصویر}
 \end{table}
+
+همانطور که در نمودارهای زیر (شکل ۱ و شکل ۲) مشخص است، افزایش تعداد رشته‌ها تاثیر مستقیمی بر کاهش زمان اجرای فیلتر گوسی دارد.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{FUM_MP_ParallelProject/execution_time.png}
+\caption{زمان اجرای فیلتر گوسی روی تصویر \lr{input.jpg} با تعداد رشته‌های مختلف}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{FUM_MP_ParallelProject/speedup.png}
+\caption{میزان سرعت‌بخشی اجرای فیلتر گوسی روی تصویر \lr{input.jpg}}
+\end{figure}
 \newpage
 \section*{بخش دوم: موازیسازی \lr{Gaussian blur filter} توسط \lr{CUDA}}
 
