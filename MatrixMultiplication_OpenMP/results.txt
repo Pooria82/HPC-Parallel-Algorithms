@@ -1,0 +1,28 @@
+============================================
+Matrix Multiplication Benchmarks (OpenMP)
+Matrix A: 1500 x 2000
+Matrix B: 2000 x 1800
+Matrix C: 1500 x 1800
+============================================
+Max threads available: 20
+============================================
+thread num: 1 	time: 2.336 s 	Speedup: 1x
+thread num: 2 	time: 1.358 s 	Speedup: 1.72018x
+thread num: 3 	time: 0.872 s 	Speedup: 2.6789x
+thread num: 4 	time: 0.689 s 	Speedup: 3.39042x
+thread num: 5 	time: 0.531 s 	Speedup: 4.39925x
+thread num: 6 	time: 0.545 s 	Speedup: 4.28624x
+thread num: 7 	time: 0.467 s 	Speedup: 5.00214x
+thread num: 8 	time: 0.404 s 	Speedup: 5.78218x
+thread num: 9 	time: 0.371 s 	Speedup: 6.29649x
+thread num: 10 	time: 0.34 s 	Speedup: 6.87059x
+thread num: 11 	time: 0.312 s 	Speedup: 7.48718x
+thread num: 12 	time: 0.293 s 	Speedup: 7.9727x
+thread num: 13 	time: 0.254 s 	Speedup: 9.19685x
+thread num: 14 	time: 0.273 s 	Speedup: 8.55678x
+thread num: 15 	time: 0.249 s 	Speedup: 9.38152x
+thread num: 16 	time: 0.228 s 	Speedup: 10.2456x
+thread num: 17 	time: 0.252 s 	Speedup: 9.26984x
+thread num: 18 	time: 0.258 s 	Speedup: 9.05427x
+thread num: 19 	time: 0.254 s 	Speedup: 9.19684x
+thread num: 20 	time: 0.221 s 	Speedup: 10.5701x
